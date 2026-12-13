@@ -73,16 +73,31 @@
 })();
 
 /* Episode video: the still image with a play button becomes the YouTube embed only on click
-   (no third-party request until the visitor asks for the video). */
+   (no third-party request until the visitor asks for the video). A link ending in #t=754, as the
+   search page writes for a word said in the video, opens the player at that second. */
 (function () {
   var fig = document.querySelector('.ehero[data-yt]');
   if (!fig) return;
-  fig.querySelector('.play').addEventListener('click', function () {
+  function load(start) {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + fig.dataset.yt + '?autoplay=1&rel=0';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + fig.dataset.yt + '?autoplay=1&rel=0' + (start ? '&start=' + start : '');
     f.title = 'YouTube';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.allowFullscreen = true;
     fig.replaceChildren(f);
-  });
+  }
+  fig.querySelector('.play').addEventListener('click', function () { load(0); });
+  var m = location.hash.match(/^#t=(\d+)$/);
+  if (m) load(+m[1]);
 })();
+
+/* "/" focuses the search field (the header one, or the page's own on /cerca/). */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
+  var field = document.getElementById('sq') || document.querySelector('.hsearch input');
+  if (!field) return;
+  if (field.offsetParent === null) { location.href = '/cerca/'; return; }
+  e.preventDefault(); field.focus();
+});

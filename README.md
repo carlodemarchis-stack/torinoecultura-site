@@ -14,8 +14,8 @@ torinoecultura-site/
 ├── site.json       settings: data folder, base URL / domain, Umami id, social links, category labels
 ├── tools/publish.py          Substack refresh → build → commit → push (the "Publish site" button of tec_ui)
 ├── tools/fetch_substack.py   refreshes the local cache of the Substack articles (see below)
-├── templates/      base, index, episodes, episode, articles, article, about, 404, _card (jinja2)
-├── static/         style.css, site.js, logo, icons, og-default.jpg → copied into docs/
+├── templates/      base, index, episodes, episode, articles, article, search, about, 404, _card (jinja2)
+├── static/         style.css, site.js, search.js, logo, icons, og-default.jpg → copied into docs/
 └── docs/           the generated site — what GitHub Pages serves
 ```
 
@@ -63,6 +63,27 @@ subtitle, the full text and a "Leggi su Substack" link. An article is linked to 
 episode when the episode's `substack` field points at it or its title starts with
 the same `Ep. N:`; the episode page then gets an "Articolo" button and the article
 page shows the episode card.
+
+## Search
+
+`/cerca/` plus a field in the header of every page (`/` focuses it). No library and no server: `build.py`
+writes `docs/search.json` (titles, guests, categories, descriptions, article texts, bios: what the pages
+already show) and `docs/search-tr.json` (per episode, the words said in the video and the second each is
+first said; the transcript text itself is not published), and `static/search.js` indexes them in the
+browser the first time the page is opened (about 0.8 MB compressed, only on that page).
+
+- Case, accents and Italian endings are ignored; the word being typed matches as a prefix.
+- A word that matches nothing is replaced by the closest words in the index, proper nouns first
+  (`valeta` → Valletta, `vanchilia` → Vanchiglia), and the status line says so.
+- Guest and title weigh most, then category / place, then the text, then the video. The words in the
+  typed order (`club to club`, `salone del libro`) lift a result; `ep 45` or `#45` opens that episode.
+- A word only said in an interview still finds the episode, with a link `…/episodi/43/#t=150` that
+  opens the player at that second.
+- The query is in the URL (`?q=…&t=e|a`), so a reload or a shared link restores it. Searches of three
+  letters or more are sent to Umami as a `search` event (query and number of results).
+
+Tuning lives at the top of `static/search.js`: field weights (`F`, `BODY`), the concept bridges (`SYN`)
+and the example chips (`SUGGEST`). Bump `search.js?v=` in `templates/search.html` after editing it.
 
 ## What the pages show
 

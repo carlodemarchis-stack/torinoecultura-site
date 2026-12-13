@@ -235,6 +235,90 @@ def clean_body(body, cover=None):
     return Markup(out)
 
 
+def fold(s):
+    """Lower-case, accents stripped: the same folding static/search.js applies to queries."""
+    return "".join(c for c in unicodedata.normalize("NFD", str(s).lower()) if unicodedata.category(c) != "Mn")
+
+
+def plain_text(markup):
+    """Cleaned article HTML -> plain text, one paragraph per line (for search snippets)."""
+    t = re.sub(r"</(p|h\d|li|blockquote|figure|figcaption|pre)>|<br>|<hr>", "\n", str(markup))
+    t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    return "\n".join(l.strip() for l in t.split("\n") if l.strip())
+
+
+SRT_TIME = re.compile(r"(\d+):(\d\d):(\d\d)[,.]\d+\s*-->")
+
+
+def transcript_words(text):
+    """SRT (or plain) transcript -> {folded word: first second it is said, or None}. The text itself is not kept."""
+    out, t = {}, None
+    for line in text.split("\n"):
+        m = SRT_TIME.match(line.strip())
+        if m:
+            t = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+            continue
+        if line.strip().isdigit():
+            continue
+        for w in re.findall(r"[a-z0-9]+", fold(line)):
+            if len(w) >= 3 and w not in out:
+                out[w] = t
+    return out
+
+
+def write_search(episodes, articles):
+    """docs/search.json (what the pages show: titles, guests, descriptions, articles) and docs/search-tr.json
+    (per episode, the words said in the video with the second they are first said; no transcript text)."""
+    docs, tr = [], []
+    for e in episodes:
+        d = {"k": "e", "n": e["episode"], "u": e["url"], "t": e["title"], "x": e.get("info") or ""}
+        if e["guest_names"]:
+            d["g"] = e["guest_names"]
+        if e["cat"]:
+            d["c"] = e["cat"]["label"]
+        if e["tag_cats"]:
+            d["tg"] = [t["label"] for t in e["tag_cats"]]
+        if e.get("location"):
+            d["l"] = e["location"]
+        if e["image_img"]:
+            d["im"] = e["image_img"]["small"]
+        bios = [g["person"].get("bio") or g["person"].get("info") or "" for g in e["guest_list"] if g["person"]]
+        if any(bios):
+            d["b"] = "\n".join(b for b in bios if b)
+        a = e.get("article")
+        if a:
+            d["a"] = a["url"]
+            ax = plain_text(a["body"])
+            if re.sub(r"\s+", "", ax)[:160] != re.sub(r"\s+", "", d["x"])[:160]:     # info already is the article
+                d["ax"] = ax
+            if a.get("subtitle"):
+                d["s"] = a["subtitle"]
+        docs.append(d)
+        tr.append(transcript_words(e["_transcript"]))
+    for a in articles:
+        if a["episode"] and a["episode"].get("article") is a:
+            continue                                     # searched through its episode
+        d = {"k": "a", "u": a["url"], "t": a["title"], "d": a["date"], "x": plain_text(a["body"])}
+        if a.get("subtitle"):
+            d["s"] = a["subtitle"]
+        if a["cover_img"]:
+            d["im"] = a["cover_img"]["small"]
+        docs.append(d)
+    # words said in more than 40% of the videos tell nothing about any one of them
+    df = {}
+    for words in tr:
+        for w in words:
+            df[w] = df.get(w, 0) + 1
+    cap = max(3, len(tr) * 0.4)
+    packed = [" ".join(w if t is None else f"{w}:{t}" for w, t in words.items() if df[w] <= cap) for words in tr]
+    with open(os.path.join(DOCS, "search.json"), "w") as f:
+        json.dump({"docs": docs}, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(DOCS, "search-tr.json"), "w") as f:
+        json.dump(packed, f, ensure_ascii=False, separators=(",", ":"))
+    kb = lambda n: os.path.getsize(os.path.join(DOCS, n)) // 1024
+    print(f"  search: {len(docs)} documents ({kb('search.json')} KB), words from {sum(1 for w in tr if w)} transcripts ({kb('search-tr.json')} KB)")
+
+
 YT_RX = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})")
 
 
@@ -281,7 +365,7 @@ def main():
             continue
         e = dict(e)
         e.pop("testo_per_guest", None)
-        e.pop("transcript", None)
+        e["_transcript"] = e.pop("transcript", None) or ""     # never rendered; only its word list feeds the search
         e["url"] = f"/episodi/{e['episode']}/"
         e["info"] = clean_info(e.get("info"), e.get("title"))
         e["cat"] = cat(e.get("category"))
@@ -388,6 +472,8 @@ def main():
         full = os.path.join(DOCS, "articoli", d)
         if os.path.isdir(full) and d not in {a["slug"] for a in articles}:
             shutil.rmtree(full)
+    render("search.html", "cerca/index.html", page="search")
+    write_search(episodes, articles)
     render("about.html", "progetto/index.html", page="about")
     render("404.html", "404.html", page="404")
     for d in os.listdir(os.path.join(DOCS, "episodi")):      # pages of episodes no longer published
