@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_card.html" import episode_card %}
+{% from "_film.html" import film %}
 {% block title %}Episodi — {{ site.site_name }}{% endblock %}
 {% block desc %}Tutti gli episodi di {{ site.site_name }}: {{ episodes|length }} video interviste ai protagonisti della scena culturale torinese, per categoria.{% endblock %}
 {% block canon %}{{ base }}/episodi/{% endblock %}
@@ -14,4 +15,10 @@
     {% for e in episodes %}{{ episode_card(e, eager=loop.index <= 3) }}{% endfor %}
   </div>
 </section>
+{% if site.extras_linked and site.film_yt %}
+<section class="section section-dark">
+  <div class="section-head"><h2>Tutte le persone, in quattro minuti</h2><a class="more" href="/persone/">Tutte le persone</a></div>
+  {{ film(site.film_yt) }}
+</section>
+{% endif %}
 {% endblock %}

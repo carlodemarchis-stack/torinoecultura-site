@@ -1,7 +1,5 @@
 {
- "_": "Page /2026/: the year in three reels and one film. linked=false keeps it out of the sitemap and adds noindex; nothing on the site links to it. film_yt = YouTube id of the 16:9 film (empty = no film block).",
- "linked": false,
- "film_yt": "3bO_bWrNQ7s",
+ "_": "Page /2026/: the year in three reels. Linked from the home page, indexed and in the sitemap only when site.json has extras_linked=true (same switch as /persone/).",
  "reels": [
   {
    "ig": "DhSzukdMo58",

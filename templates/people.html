@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_film.html" import film %}
+{% block title %}Le persone — {{ site.site_name }}{% endblock %}
+{% block desc %}Le {{ people|length }} persone intervistate da {{ site.site_name }} dal 2024, in ordine di episodio, e un film di quattro minuti in cui dicono il loro nome.{% endblock %}
+{% block canon %}{{ base }}/persone/{% endblock %}
+{% block og %}<meta property="og:image" content="{{ base }}/og-persone.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">{% endblock %}
+{% block head %}{% if not site.extras_linked %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<section class="section year">
+  <div class="section-head"><h1>Le persone</h1><span class="count">{{ people|length }}</span></div>
+  <p class="tagline-big">Le persone che si sono sedute davanti alla camera di Torino e Cultura dal 2024, in ordine di episodio.</p>
+  {% if site.film_yt %}
+  {{ film(site.film_yt) }}
+  <p class="year-cap">Sono… Le persone intervistate fino all’episodio 104 dicono il loro nome, in quattro minuti.</p>
+  {% endif %}
+  <ol class="year-list people-list">
+    {% for p in people %}
+    <li><a href="{{ p.url }}"><span class="yl-k">Ep. {{ p.ep }}</span><span class="yl-t">{{ p.name }}</span><span class="yl-s">{{ p.role }}</span></a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
