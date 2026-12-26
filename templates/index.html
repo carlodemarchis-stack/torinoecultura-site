@@ -12,7 +12,7 @@
       <div class="hero-social" aria-label="Dove trovarci">
         {% for key, label in [('instagram','Instagram'),('youtube','YouTube'),('spotify','Spotify'),('substack','Substack'),('linkedin','LinkedIn')] %}{% if site[key] %}<a href="{{ site[key] }}" rel="me noopener" aria-label="{{ label }}" title="{{ label }}">{{ ico[key]() }}</a>{% endif %}{% endfor %}
       </div>
-      <div class="hero-nums"><a href="/episodi/"><b>{{ episodes|length }}</b> episodi</a><a href="/episodi/"><b>{{ categories|length }}</b> categorie</a>{% if articles %}<a href="/articoli/"><b>{{ articles|length }}</b> articoli</a>{% endif %}</div>
+      <div class="hero-nums"><a href="/episodi/"><b>{{ episodes|length }}</b> episodi</a><a href="/episodi/"><b>{{ guest_count }}</b> persone</a><a href="/episodi/"><b>{{ categories|length }}</b> categorie</a>{% if articles %}<a href="/articoli/"><b>{{ articles|length }}</b> articoli</a>{% endif %}</div>
     </div>
     <a class="hero-feat" href="{{ top.url }}">
       {% if top.image_img %}{{ img(top.image_img, '(max-width:900px) 100vw, 58vw', top.title, eager=True) }}{% endif %}

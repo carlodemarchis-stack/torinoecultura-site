@@ -451,7 +451,8 @@ def main():
     base = SITE.get("base_url", "").rstrip("/")
     ctx = dict(site=SITE, base=base, episodes=episodes, categories=categories, articles=articles,
                project=data["project"], presentation=presentation, year=date.today().year,
-               latest=[e for e in episodes if e["episode"] > 0][:7])
+               latest=[e for e in episodes if e["episode"] > 0][:7],
+               guest_count=len({g["name"] for e in episodes for g in e["guest_list"]}))
 
     def render(tpl, out, **kw):
         path = os.path.join(DOCS, out)
