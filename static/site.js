@@ -91,6 +91,20 @@
   if (m) load(+m[1]);
 })();
 
+/* Reels on /2026/: the cover becomes the Instagram embed only on click, like the episode video above. */
+document.querySelectorAll('.reel[data-ig]').forEach(function (fig) {
+  fig.querySelector('.play').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.instagram.com/reel/' + fig.dataset.ig + '/embed/';
+    f.title = 'Instagram';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    fig.style.aspectRatio = 'auto';                     /* Instagram shows the reel cropped to 4:5, between its own header and footer */
+    f.style.height = Math.round(fig.clientWidth * 1.25 + 246) + 'px';
+    fig.replaceChildren(f);
+  });
+});
+
 /* "/" focuses the search field (the header one, or the page's own on /cerca/). */
 document.addEventListener('keydown', function (e) {
   if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;

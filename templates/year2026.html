@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Il 2026 di {{ site.site_name }}{% endblock %}
+{% block desc %}Tre reel per rivedere il 2026 di Torino e Cultura: le sedici persone intervistate, la loro Torino, ventuno tappe fuori dalle interviste.{% endblock %}
+{% block canon %}{{ base }}/2026/{% endblock %}
+{% block head %}{% if not y.linked %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<section class="section year">
+  <div class="section-head"><h1>Il 2026 di Torino e Cultura</h1></div>
+  <p class="tagline-big">Tre reel per rivedere l’anno: le sedici persone intervistate, la loro Torino, e ventuno tappe fuori dalle interviste.</p>
+
+  {% if y.film_yt %}
+  <figure class="ehero has-video" data-yt="{{ y.film_yt }}">
+    <button class="play" type="button" aria-label="Guarda su YouTube: tutte le voci di Torino e Cultura">
+      <img src="/2026-film.webp" width="1600" height="900" alt="Tutte le voci di Torino e Cultura" loading="eager" decoding="async">
+      <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7c-.8-2.9-3-5.1-5.9-5.9C55.4.4 34 .4 34 .4S12.6.4 7.4 1.8c-2.9.8-5.1 3-5.9 5.9C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.1 5.9 5.9C12.6 47.6 34 47.6 34 47.6s21.4 0 26.6-1.4c2.9-.8 5.1-3 5.9-5.9C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#f00"/><path d="M27 34.6V13.4L45 24z" fill="#fff"/></svg></span>
+    </button>
+    <figcaption class="year-cap">Sono… Tutte le persone intervistate dal 2024 dicono il loro nome, dall’episodio 1 al 104.</figcaption>
+  </figure>
+  {% endif %}
+
+  <div class="reels">
+    {% for r in y.reels %}
+    <article class="reel-col">
+      <figure class="reel" data-ig="{{ r.ig }}">
+        <button class="play" type="button" aria-label="Guarda il reel: {{ r.title }}">
+          <img src="/{{ r.cover }}" width="720" height="1280" alt="{{ r.title }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+          <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 68 68" width="68" height="68"><circle cx="34" cy="34" r="33" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="2"/><path d="M27 21v26l22-13z" fill="#fff"/></svg></span>
+        </button>
+      </figure>
+      <h2 class="reel-h">{{ r.title }}</h2>
+      <p class="reel-p">{{ r.text }}</p>
+      <a class="btn ghost" href="https://www.instagram.com/reel/{{ r.ig }}/" rel="noopener">Guarda su Instagram ↗</a>
+
+      {% if r.guests %}
+      <h3 class="side-h">Le sedici voci</h3>
+      <ol class="year-list">
+        {% for g in r.guests %}{% set e = ep_by_num[g.ep] %}
+        <li><a href="{{ e.url }}"><span class="yl-k">Ep. {{ g.ep }}</span><span class="yl-t">{{ g.name }}</span><span class="yl-s">{{ g.role }}</span></a></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      {% if r.quotes %}
+      <h3 class="side-h">Le otto risposte</h3>
+      <ol class="year-list year-quotes">
+        {% for q in r.quotes %}{% set e = ep_by_num[q.ep] %}
+        <li><a href="{{ e.url }}"><span class="yl-q">«{{ q.text }}»</span><span class="yl-s">{{ q.name }}{% if q.note %}, {{ q.note }}{% endif %} · Ep. {{ q.ep }}</span></a></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      {% if r.stops %}
+      <h3 class="side-h">Le ventuno tappe</h3>
+      <ol class="year-list">
+        {% for s in r.stops %}
+        <li><a href="{{ '/articoli/' ~ s.slug ~ '/' if s.slug else '/' }}"><span class="yl-k">{{ s.date }}</span><span class="yl-t">{{ s.title }}</span></a></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

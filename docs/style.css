@@ -275,3 +275,29 @@ p a{text-decoration:underline;text-underline-offset:3px}
 .shint a:hover{border-color:#000}
 .shint[hidden]{display:none}
 @media (max-width:640px){.sres{grid-template-columns:104px 1fr;gap:12px;padding:16px 0}.sres-snip{font-size:14px}.search .filters{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+
+/* /2026/: the year in three reels */
+.year .tagline-big{max-width:44ch}
+.year .ehero{margin-top:clamp(24px,4vw,48px)}
+.year-cap{font-size:14px;color:var(--mute);padding-top:10px;background:var(--paper)}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,56px)}
+.reel{margin:0 0 20px;background:#000;aspect-ratio:9/16;overflow:hidden}
+.reel .play{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel .play-btn{position:absolute;inset:0;display:grid;place-items:center;transition:background .2s}
+.reel .play:hover .play-btn{background:rgba(0,0,0,.18)}
+.reel iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.reel-h{font-weight:700;letter-spacing:-.035em;font-size:clamp(24px,2.4vw,34px);line-height:1.05;margin:0 0 10px}
+.reel-p{margin:0 0 18px;font-size:17px;line-height:1.45;max-width:40ch}
+.reel-col .side-h{margin:36px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.year-list{list-style:none;margin:0;padding:0}
+.year-list li{border-bottom:1px solid var(--line)}
+.year-list a{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 12px;padding:11px 0}
+.year-list a:hover .yl-t,.year-list a:hover .yl-q{text-decoration:underline;text-underline-offset:3px}
+.yl-k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:4px;font-variant-numeric:tabular-nums}
+.yl-t{font-weight:700;letter-spacing:-.02em;font-size:17px;line-height:1.2}
+.yl-s{grid-column:2;font-size:13px;color:var(--mute)}
+.year-quotes a{grid-template-columns:1fr}
+.year-quotes .yl-s{grid-column:1}
+.yl-q{font-weight:600;letter-spacing:-.015em;font-size:17px;line-height:1.3}
+@media (max-width:900px){.reels{grid-template-columns:1fr;max-width:460px}}

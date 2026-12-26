@@ -1,0 +1,257 @@
+{
+ "_": "Page /2026/: the year in three reels and one film. linked=false keeps it out of the sitemap and adds noindex; nothing on the site links to it. film_yt = YouTube id of the 16:9 film (empty = no film block).",
+ "linked": false,
+ "film_yt": "",
+ "reels": [
+  {
+   "ig": "DhSzukdMo58",
+   "cover": "2026-reel-1.webp",
+   "title": "2026 in 16 voci",
+   "text": "Sedici persone si sono sedute davanti alla camera quest’anno. Tutte hanno cominciato allo stesso modo: dicendo chi sono.",
+   "guests": [
+    {
+     "ep": 88,
+     "name": "Claudio Marinaccio",
+     "role": "Fumettista"
+    },
+    {
+     "ep": 89,
+     "name": "Vittorio Castellani",
+     "role": "Chef Kumalé"
+    },
+    {
+     "ep": 90,
+     "name": "Michele Mo",
+     "role": "Orchestra Filarmonica di Torino"
+    },
+    {
+     "ep": 91,
+     "name": "Enrica Baricco",
+     "role": "CasaOz"
+    },
+    {
+     "ep": 92,
+     "name": "Roberto Zibetti",
+     "role": "Attore"
+    },
+    {
+     "ep": 93,
+     "name": "Saverio Isola",
+     "role": "Architetto"
+    },
+    {
+     "ep": 94,
+     "name": "Renata Gili",
+     "role": "Medico"
+    },
+    {
+     "ep": 95,
+     "name": "Awa Fall",
+     "role": "Cantante"
+    },
+    {
+     "ep": 96,
+     "name": "Stefano Zenni",
+     "role": "Torino Jazz Festival"
+    },
+    {
+     "ep": 97,
+     "name": "Federica De Paolis",
+     "role": "Scrittrice"
+    },
+    {
+     "ep": 98,
+     "name": "Beatrice Borgia",
+     "role": "Film Commission Torino Piemonte"
+    },
+    {
+     "ep": 99,
+     "name": "Franz Goria",
+     "role": "Musicista"
+    },
+    {
+     "ep": 101,
+     "name": "Irene Dionisio",
+     "role": "Regista e artista"
+    },
+    {
+     "ep": 102,
+     "name": "Steve Della Casa",
+     "role": "Cineteca Nazionale"
+    },
+    {
+     "ep": 103,
+     "name": "Yendry",
+     "role": "Cantautrice"
+    },
+    {
+     "ep": 104,
+     "name": "Fijodor Benzo",
+     "role": "Street artist"
+    }
+   ]
+  },
+  {
+   "ig": "DhSwA-FsS8B",
+   "cover": "2026-reel-2.webp",
+   "title": "Torino secondo loro",
+   "text": "Che cos’è Torino per chi la cultura la fa? Otto risposte dalle interviste del 2026.",
+   "quotes": [
+    {
+     "ep": 97,
+     "name": "Federica De Paolis",
+     "text": "Ogni volta che vengo qui mi sento accolta. Mi sento accolta dalla città e mi sento accolta dalle persone."
+    },
+    {
+     "ep": 95,
+     "name": "Awa Fall",
+     "text": "Come città mi sta dando tanto, perché la vedo molto attiva. C'è fervore politico e artistico. Bella, viva, e anche un po' meno razzista."
+    },
+    {
+     "ep": 103,
+     "name": "Yendry",
+     "text": "Sono una ragazza dominicana di Torino che è capitata a far quel che le piace fare."
+    },
+    {
+     "ep": 98,
+     "name": "Beatrice Borgia",
+     "text": "Ci dicono: siete una perla nascosta, una hidden gem. La speranza è di diventare una shining star, non solo una hidden gem."
+    },
+    {
+     "ep": 93,
+     "name": "Saverio Isola",
+     "text": "Trovo che questa città abbia fatto dei grandi passi avanti negli ultimi anni, abbia trasformato proprio il modo di vivere. Sia in continua trasformazione, abbia bisogno ancora di molta immaginazione."
+    },
+    {
+     "ep": 96,
+     "name": "Stefano Zenni",
+     "text": "Ci si chiede sempre: come si porta il pubblico ai concerti? Come si portano i giovani? Come si portano le persone svantaggiate? Non si portano le persone: ci si va. È un'operazione inversa."
+    },
+    {
+     "ep": 92,
+     "name": "Roberto Zibetti",
+     "text": "Se non si crea l'humus, se non si fanno crescere le piante, dopo un po' i fruttini son sempre minori."
+    },
+    {
+     "ep": 102,
+     "name": "Steve Della Casa",
+     "text": "Ci hanno fregato. Ci han detto che Torino è una piccola Parigi. Invece è una grande Pinerolo.",
+     "note": "citando suo padre"
+    }
+   ]
+  },
+  {
+   "ig": "DhSocvrshcT",
+   "cover": "2026-reel-3.webp",
+   "title": "Un anno in giro per Torino",
+   "text": "Il 2026 di Torino e Cultura fuori dalle interviste, in 21 tappe.",
+   "stops": [
+    {
+     "date": "26 gennaio",
+     "title": "Sette lenti per capire il senso di Torino e Cultura",
+     "slug": "sette-lenti-per-capire-il-senso-di"
+    },
+    {
+     "date": "9 marzo",
+     "title": "Il Gruppo 63, una questione torinese",
+     "slug": "63-anni-classe-1963-e-il-gruppo-63"
+    },
+    {
+     "date": "24 aprile",
+     "title": "Il Club Fruttero: cento anni di un grande lettore",
+     "slug": "il-club-fruttero-cento-anni-di-un"
+    },
+    {
+     "date": "25 aprile",
+     "title": "25 Aprile, Iginio De Marchis",
+     "slug": "25-aprile-iginio-de-marchis"
+    },
+    {
+     "date": "16 maggio",
+     "title": "16 maggio 1976, e il quartiere sentì l’inno del Toro",
+     "slug": "16-maggio-1976-e-il-quartiere-senti"
+    },
+    {
+     "date": "21 maggio",
+     "title": "The Phair 2026, dietro la fiera",
+     "slug": "the-phair-2026-dietro-la-fiera-voci"
+    },
+    {
+     "date": "29 maggio",
+     "title": "Radici e visioni del clubbing, da Tono Metzger",
+     "slug": "radici-e-visioni-del-clubbing-valletta"
+    },
+    {
+     "date": "10 luglio",
+     "title": "Reply House De Sonnaz: da caserma a casa dell’innovazione",
+     "slug": "reply-house-de-sonnaz-da-caserma"
+    },
+    {
+     "date": "13 luglio",
+     "title": "Dentro Area 73, i laboratori di Reply House",
+     "slug": "dentro-area-73-i-laboratori-di-reply"
+    },
+    {
+     "date": "14 luglio",
+     "title": "Torino Moves: la città sul vetro",
+     "slug": "torino-moves-a-reply-house-la-citta"
+    },
+    {
+     "date": "7 ottobre",
+     "title": "Wave 2026: Berners-Lee, Ive e DeepMind sul palco",
+     "slug": "wave-2026-a-torino-berners-lee-ive"
+    },
+    {
+     "date": "9 ottobre",
+     "title": "C2C compie 25 anni",
+     "slug": "c2c-compie-25-anni-da-un-biglietto"
+    },
+    {
+     "date": "12 ottobre",
+     "title": "Flashback Art Fair 2026, In Time",
+     "slug": "flashback-art-fair-2026-in-time-una"
+    },
+    {
+     "date": "29 ottobre",
+     "title": "Online il nuovo sito: torinoecultura.it",
+     "slug": ""
+    },
+    {
+     "date": "31 ottobre",
+     "title": "Torino Art Week, first impressions",
+     "slug": "torino-art-week-first-impressions"
+    },
+    {
+     "date": "31 ottobre",
+     "title": "Nespoli e Lo Russo da Flashback",
+     "slug": "nespoli-e-lo-russo-da-flashback-unora"
+    },
+    {
+     "date": "3 novembre",
+     "title": "Studio visit: Daniele Ratti, Little stories",
+     "slug": "studio-visit-daniele-ratti-little"
+    },
+    {
+     "date": "25 novembre",
+     "title": "TFF44, il primo giorno: Newell, von Trotta e Travolta",
+     "slug": "tff44-il-mio-primo-giorno-fragole"
+    },
+    {
+     "date": "26 novembre",
+     "title": "TFF44, il secondo giorno: Calopresti, Frears e Besson",
+     "slug": "tff44-il-secondo-giorno-caloprestisteve"
+    },
+    {
+     "date": "14 dicembre",
+     "title": "I primi giorni della nuova Biblioteca Centrale al Valentino",
+     "slug": "i-primi-giorni-della-nuova-biblioteca"
+    },
+    {
+     "date": "14 dicembre",
+     "title": "Il Golden Boy a Torino",
+     "slug": "il-golden-boy-a-torino-tuttosport"
+    }
+   ]
+  }
+ ]
+}

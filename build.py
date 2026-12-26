@@ -475,6 +475,10 @@ def main():
     render("search.html", "cerca/index.html", page="search")
     write_search(episodes, articles)
     render("about.html", "progetto/index.html", page="about")
+    year_path = os.path.join(ROOT, "year2026.json")           # the year in three reels; see the note inside the file
+    year = json.load(open(year_path)) if os.path.exists(year_path) else None
+    if year:
+        render("year2026.html", "2026/index.html", page="year", y=year, ep_by_num={e["episode"]: e for e in episodes})
     render("404.html", "404.html", page="404")
     for d in os.listdir(os.path.join(DOCS, "episodi")):      # pages of episodes no longer published
         full = os.path.join(DOCS, "episodi", d)
@@ -490,7 +494,7 @@ def main():
         open(cname, "w").write(SITE["domain"].strip() + "\n")
     elif os.path.exists(cname):
         os.remove(cname)
-    urls = ["/", "/episodi/", "/progetto/"] + [e["url"] for e in episodes] + (["/articoli/"] if articles else []) + [a["url"] for a in articles]
+    urls = ["/", "/episodi/", "/progetto/"] + (["/2026/"] if year and year.get("linked") else []) + [e["url"] for e in episodes] + (["/articoli/"] if articles else []) + [a["url"] for a in articles]
     with open(os.path.join(DOCS, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
